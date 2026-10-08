@@ -18,3 +18,4 @@ LETTER = "A" | "B" | "C" | "D" | "E" | "F" | "G"
        | "x" | "y" | "z" ;
 
 _WHITESPACE = ( " " | "\t" | "\n" )+ ;
+_SINGLE_LINE_COMMENT = "//" .* "\n" ;
