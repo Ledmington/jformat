@@ -15,7 +15,7 @@ pmdMain {
 tasks.register('downloadJapg', Download) {
 	group = 'utilities'
 	description = 'Downloads japg from GitHub'
-	src "https://github.com/Ledmington/japg/releases/download/snapshot-2026-10-08-697d72a/japg-cli-0.1.0.jar"
+	src "https://github.com/Ledmington/japg/releases/download/snapshot-2026-12-08-89f8bea/japg-cli-0.1.0.jar"
 	dest new File(project.layout.buildDirectory.get().toString(), "japg.jar")
 	overwrite false
 	acceptAnyCertificate false
