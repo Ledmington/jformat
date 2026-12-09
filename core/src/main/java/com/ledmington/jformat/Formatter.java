@@ -17,7 +17,9 @@
  */
 package com.ledmington.jformat;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.ledmington.jformat.ast.ClassDeclaration;
 import com.ledmington.jformat.ast.Node;
@@ -44,11 +46,15 @@ public final class Formatter {
 	}
 
 	private static String serialize(final SourceFile sf) {
-		return serialize(sf.pkg()) + serialize(sf.decl());
+		return serialize(sf.pkg()) + serialize(sf.imports()) + serialize(sf.decl());
 	}
 
 	private static String serialize(final Optional<String> pkg) {
 		return pkg.isPresent() ? "package " + pkg.orElseThrow() + ";\n" : "";
+	}
+
+	private static String serialize(final List<String> imports) {
+		return imports.stream().map(imp -> "import " + imp + ";\n").collect(Collectors.joining());
 	}
 
 	private static String serialize(final ClassDeclaration cd) {

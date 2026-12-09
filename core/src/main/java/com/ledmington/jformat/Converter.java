@@ -17,14 +17,19 @@
  */
 package com.ledmington.jformat;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import com.ledmington.jformat.ast.ClassDeclaration;
 import com.ledmington.jformat.ast.Node;
 import com.ledmington.jformat.ast.SourceFile;
+import com.ledmington.jformat.gen.JavaParser.import_declaration;
+import com.ledmington.jformat.gen.JavaParser.import_declaration_tail_branch0;
 import com.ledmington.jformat.gen.JavaParser.package_declaration;
 import com.ledmington.jformat.gen.JavaParser.package_declaration_tail_branch0;
 import com.ledmington.jformat.gen.JavaParser.source_file;
+import com.ledmington.jformat.gen.JavaParser.source_file_tail_branch0;
 
 /** Class responsible of converting the raw parse tree into a more convenient AST representation. */
 public final class Converter {
@@ -45,6 +50,33 @@ public final class Converter {
 	}
 
 	private static SourceFile convertSourceFile(final com.ledmington.jformat.gen.JavaParser.source_file sf) {
+		final Optional<String> package_name = convertPackageName(sf);
+		return new SourceFile(
+				package_name,
+				convertImports(sf),
+				new ClassDeclaration(sf.n2().n1().literal()));
+	}
+
+	private static List<String> convertImports(final com.ledmington.jformat.gen.JavaParser.source_file sf) {
+		final List<String> imports = new ArrayList<>();
+		com.ledmington.jformat.gen.JavaParser.Node tail = sf.n1().match();
+		while (tail != null) {
+			final import_declaration imp = ((source_file_tail_branch0) tail).n0();
+			final StringBuilder sb = new StringBuilder();
+			sb.append(imp.n1().literal());
+			com.ledmington.jformat.gen.JavaParser.Node tmp = imp.n2().match();
+			while (tmp != null) {
+				sb.append('.')
+						.append(((import_declaration_tail_branch0) tmp).n1().literal());
+				tmp = ((import_declaration_tail_branch0) tmp).n2().match();
+			}
+			imports.add(sb.toString());
+			tail = ((source_file_tail_branch0) tail).n1().match();
+		}
+		return imports;
+	}
+
+	private static Optional<String> convertPackageName(final com.ledmington.jformat.gen.JavaParser.source_file sf) {
 		final com.ledmington.jformat.gen.JavaParser.Node pkg = sf.n0().match();
 		final Optional<String> package_name;
 		if (pkg != null) {
@@ -61,6 +93,6 @@ public final class Converter {
 		} else {
 			package_name = Optional.empty();
 		}
-		return new SourceFile(package_name, new ClassDeclaration(sf.n1().n1().literal()));
+		return package_name;
 	}
 }
