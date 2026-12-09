@@ -17,9 +17,12 @@
  */
 package com.ledmington.jformat.ast;
 
+import java.util.Optional;
+
 /**
  * Represents the contents of a single Java source file.
  *
+ * @param pkg The optional full package name.
  * @param decl The class declaration contained in the source file.
  */
-public record SourceFile(ClassDeclaration decl) implements Node {}
+public record SourceFile(Optional<String> pkg, ClassDeclaration decl) implements Node {}

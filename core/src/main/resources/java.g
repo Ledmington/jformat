@@ -1,8 +1,13 @@
-source_file = class_declaration ;
+source_file = package_declaration? class_declaration ;
+
+package_declaration = PACKAGE ID ( DOT ID )* SEMICOLON ;
 
 class_declaration = CLASS ID LEFT_CURLY_BRACKET RIGHT_CURLY_BRACKET ;
 
 CLASS = "class" ;
+PACKAGE = "package" ;
+DOT = "." ;
+SEMICOLON = ";" ;
 LEFT_CURLY_BRACKET = "{" ;
 RIGHT_CURLY_BRACKET = "}" ;
 
