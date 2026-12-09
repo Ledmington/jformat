@@ -19,4 +19,4 @@ LETTER = "A" | "B" | "C" | "D" | "E" | "F" | "G"
 
 _WHITESPACE = ( " " | "\t" | "\n" )+ ;
 _SINGLE_LINE_COMMENT = "//" [ ^ "\n" ]* "\n" ;
-_MULTI_LINE_COMMENT = "/*" .* "*/" ;
+_MULTI_LINE_COMMENT = "/*" ( [ ^ "*" ] | "*"+ [ ^ "*" "/" ] )* "*"+ "/" ;
