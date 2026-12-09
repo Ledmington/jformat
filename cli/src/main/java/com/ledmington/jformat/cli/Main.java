@@ -49,13 +49,13 @@ public final class Main {
 	@SuppressWarnings("PMD.AvoidLiteralsInIfCondition")
 	public static void main(final String[] args) {
 		if (args.length < 1) {
-			System.err.println("Name of the input java source file needed but not provided.");
+			System.err.println("Usage: jformat <input> <output>");
 			System.exit(-1);
 			return;
 		}
 
 		if (args.length < 2) {
-			System.err.println("Name of the output java source file needed but not provided.");
+			System.err.println("Usage: jformat <input> <output>");
 			System.exit(-1);
 			return;
 		}
