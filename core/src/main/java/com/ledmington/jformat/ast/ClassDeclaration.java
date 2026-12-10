@@ -17,9 +17,12 @@
  */
 package com.ledmington.jformat.ast;
 
+import java.util.List;
+
 /**
  * Represents a class declaration in the Java source code.
  *
  * @param name The name of the class.
+ * @param methods The list of declared methods.
  */
-public record ClassDeclaration(String name) implements Node {}
+public record ClassDeclaration(String name, List<MethodDeclaration> methods) implements Node {}

@@ -22,6 +22,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.ledmington.jformat.ast.ClassDeclaration;
+import com.ledmington.jformat.ast.MethodDeclaration;
 import com.ledmington.jformat.ast.Node;
 import com.ledmington.jformat.ast.SourceFile;
 import com.ledmington.jformat.gen.JavaParser;
@@ -58,6 +59,19 @@ public final class Formatter {
 	}
 
 	private static String serialize(final ClassDeclaration cd) {
-		return "class " + cd.name() + " {}";
+		final StringBuilder sb = new StringBuilder();
+		sb.append("class ").append(cd.name()).append(" {");
+		if (!cd.methods().isEmpty()) {
+			sb.append('\n');
+			for (final MethodDeclaration md : cd.methods()) {
+				sb.append("    ").append(serialize(md)).append('\n');
+			}
+		}
+		sb.append('}');
+		return sb.toString();
+	}
+
+	private static String serialize(final MethodDeclaration m) {
+		return m.returnType() + " " + m.name() + "() {}";
 	}
 }

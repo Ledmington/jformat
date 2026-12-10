@@ -22,8 +22,10 @@ import java.util.List;
 import java.util.Optional;
 
 import com.ledmington.jformat.ast.ClassDeclaration;
+import com.ledmington.jformat.ast.MethodDeclaration;
 import com.ledmington.jformat.ast.Node;
 import com.ledmington.jformat.ast.SourceFile;
+import com.ledmington.jformat.gen.JavaParser;
 import com.ledmington.jformat.gen.JavaParser.import_declaration;
 import com.ledmington.jformat.gen.JavaParser.import_declaration_tail_branch0;
 import com.ledmington.jformat.gen.JavaParser.package_declaration;
@@ -51,10 +53,36 @@ public final class Converter {
 
 	private static SourceFile convertSourceFile(final com.ledmington.jformat.gen.JavaParser.source_file sf) {
 		final Optional<String> package_name = convertPackageName(sf);
-		return new SourceFile(
-				package_name,
-				convertImports(sf),
-				new ClassDeclaration(sf.n2().n1().literal()));
+		return new SourceFile(package_name, convertImports(sf), convertClassDeclaration(sf.n2()));
+	}
+
+	private static ClassDeclaration convertClassDeclaration(
+			final com.ledmington.jformat.gen.JavaParser.class_declaration cd) {
+		return new ClassDeclaration(cd.n1().literal(), convertMethodDeclarations(cd));
+	}
+
+	private static List<MethodDeclaration> convertMethodDeclarations(
+			final com.ledmington.jformat.gen.JavaParser.class_declaration cd) {
+		final List<MethodDeclaration> methods = new ArrayList<>();
+		JavaParser.class_body_branch0 tail =
+				(JavaParser.class_body_branch0) ((JavaParser.class_body) cd.n3().match()).match();
+		while (tail != null) {
+			methods.add(convertMethod(tail.n0()));
+			tail = (JavaParser.class_body_branch0) tail.n1().match();
+		}
+		return methods;
+	}
+
+	private static MethodDeclaration convertMethod(final JavaParser.method_declaration md) {
+		return new MethodDeclaration(getTypeName(md.n0()), md.n1().literal());
+	}
+
+	private static String getTypeName(final JavaParser.type t) {
+		return switch (t.match()) {
+			case JavaParser.Terminal term -> term.literal();
+			case JavaParser.primitive_type pt -> ((JavaParser.Terminal) pt.match()).literal();
+			default -> throw new Error("Unreachable");
+		};
 	}
 
 	private static List<String> convertImports(final com.ledmington.jformat.gen.JavaParser.source_file sf) {

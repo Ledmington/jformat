@@ -1,0 +1,5 @@
+package a.b.c;
+import java.util.List;
+class A {
+    void m() {}
+}
