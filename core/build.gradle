@@ -12,7 +12,7 @@ pmdMain {
 	exclude 'com/ledmington/jformat/gen/**'
 }
 
-tasks.register('downloadJapg', Download) {
+tasks.register('downloadJapg', de.undercouch.gradle.tasks.download.Download) {
 	group = 'utilities'
 	description = 'Downloads japg from GitHub'
 	src "https://github.com/Ledmington/japg/releases/download/snapshot-2026-12-08-89f8bea/japg-cli-0.1.0.jar"
